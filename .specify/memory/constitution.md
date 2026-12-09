@@ -1,50 +1,79 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Relatório de impacto da sincronização
+- Mudança de versão: modelo → 1.0.0
+- Princípios modificados: marcadores do modelo → princípios da API REST Biblioteca
+- Seções adicionadas: restrições técnicas e funcionais; fluxo de desenvolvimento
+- Seções removidas: nenhuma
+- TODOs pendentes: nenhum
+-->
 
-## Core Principles
+# Constituição da API REST Biblioteca
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+## Princípios Fundamentais
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### I. Simplicidade e escopo controlado
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+A solução DEVE aplicar YAGNI e manter a implementação simples, direta e suficiente para o
+escopo aprovado. A API DEVE atender somente ao CRUD de Livro nesta etapa, sem antecipar
+funcionalidades de usuários, empréstimos, autenticação ou interface gráfica.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### II. Arquitetura em quatro projetos
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+A solução DEVE ser organizada em exatamente quatro projetos: Domain, Application,
+Infrastructure e API. Domain DEVE ser independente; Application e Infrastructure DEVEM depender
+de Domain; API DEVE compor os serviços da aplicação e expor a composição HTTP. Dependências
+entre camadas DEVEM respeitar essa direção para preservar separação de responsabilidades.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### III. Domínio e contratos explícitos
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+O domínio DEVE conter as regras e abstrações essenciais de Livro sem depender de frameworks de
+persistência ou detalhes de infraestrutura. O acesso a dados DEVE usar Repository Pattern, com
+a interface do repositório definida em Domain e sua implementação fornecida por Infrastructure.
+O contrato DEVE ser pequeno, coeso e orientado ao caso de uso de CRUD de Livro.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+### IV. Implementação técnica mínima
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+A API DEVE usar .NET 10 com Controllers, injeção de dependência e documentação OpenAPI.
+Infrastructure DEVE fornecer somente uma lista em memória como persistência nesta etapa. Banco de
+dados, Entity Framework e qualquer mecanismo de persistência externa NÃO DEVEM ser introduzidos.
+Os serviços DEVEM ser registrados por injeção de dependência, evitando instanciação manual nas
+Controllers.
 
-## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+### V. API previsível e validada
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+Entradas de Livro DEVEM ser validadas antes da execução dos casos de uso. Controllers DEVEM
+retornar respostas HTTP coerentes com o resultado da operação, incluindo códigos de sucesso,
+validação, recurso inexistente e criação. Os contratos expostos DEVEM ser documentados por
+OpenAPI, e alterações incompatíveis DEVEM ser justificadas e refletidas na documentação.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+## Restrições Técnicas e Funcionais
+
+O produto desta constituição é uma API REST para Livro. O escopo permitido compreende cadastrar, listar,
+consultar, atualizar e excluir livros, com os modelos, contratos, validações e respostas HTTP
+necessários para essas operações.
+
+Ficam explicitamente fora do escopo: banco de dados, Entity Framework, autenticação,
+autorização, usuários, empréstimos, reservas, notificações, integrações externas e interface
+gráfica. A lista em memória não precisa preservar dados após o encerramento da aplicação.
+
+## Fluxo de Desenvolvimento
+
+Cada alteração DEVE preservar a independência de Domain e a direção de dependências definida
+nesta constituição. Antes de ser considerada concluída, uma alteração DEVE verificar compilação,
+validações, contratos HTTP e documentação OpenAPI afetados. Complexidade adicional, nova
+dependência ou expansão de escopo DEVE ser justificada e formalizada por alteração desta
+constituição ou da especificação correspondente.
+
+## Governança
+
+Esta constituição prevalece sobre práticas conflitantes do projeto. Alterações DEVEM descrever
+o impacto nos princípios, atualizar a versão conforme as regras semânticas e registrar a data da
+alteração. Versão MAJOR indica remoção ou redefinição incompatível de princípio; MINOR indica
+novo princípio ou expansão material; PATCH indica esclarecimento ou correção não semântica.
+
+Revisões DEVEM verificar a estrutura dos quatro projetos, a direção das dependências, o uso do
+Repository Pattern, a persistência em memória, a injeção de dependência, as validações, as
+respostas HTTP e o OpenAPI. Qualquer trabalho fora do CRUD de Livro DEVE ser recusado ou
+formalmente colocado fora desta etapa.
+
+**Versão**: 1.0.0 | **Ratificada**: 2026-12-09 | **Última alteração**: 2026-12-09
