@@ -53,3 +53,11 @@ Livro tem Id (int), Titulo (string), Autor (string), AnoPublicacao (int) e Dispo
 - Um livro cadastrado permanece consultável nas requisições seguintes até sua atualização, exclusão ou o reinício da aplicação.
 
 O trabalho abrange apenas o acervo de livros. Empréstimos, usuários, autenticação e interface gráfica ficam fora do escopo.
+
+## Esclarecimentos — 2026-12-09
+
+- POST e PUT recebem Titulo, Autor, AnoPublicacao e Disponivel. PUT substitui os quatro campos. Disponivel é obrigatório e aceita true e false.
+- O Id é gerado na criação e vem da URL na atualização. Um id enviado no JSON é ignorado. O Location do cadastro aponta para /api/livros/{id}.
+- Titulo e Autor não aceitam nulo, vazio ou apenas espaços. Removem-se espaços nas extremidades antes de armazenar e comparar. Preserva-se a caixa na resposta e ignora-se apenas na comparação de unicidade entre registros diferentes.
+- Valida-se o ano na data da escrita, pelo ano local do servidor. Zero, valores negativos e futuros são inválidos. Valida-se o corpo antes da busca do livro, retornando 400 para corpo inválido e 404 para ID ausente com corpo válido.
+- A atividade usa Controller e acervo em memória. Banco de dados e Entity Framework ficam fora do escopo.
