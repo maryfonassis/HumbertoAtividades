@@ -61,3 +61,4 @@ O trabalho abrange apenas o acervo de livros. Empréstimos, usuários, autentica
 - Titulo e Autor não aceitam nulo, vazio ou apenas espaços. Removem-se espaços nas extremidades antes de armazenar e comparar. Preserva-se a caixa na resposta e ignora-se apenas na comparação de unicidade entre registros diferentes.
 - Valida-se o ano na data da escrita, pelo ano local do servidor. Zero, valores negativos e futuros são inválidos. Valida-se o corpo antes da busca do livro, retornando 400 para corpo inválido e 404 para ID ausente com corpo válido.
 - A atividade usa Controller e acervo em memória. Banco de dados e Entity Framework ficam fora do escopo.
+- Um identificador não inteiro na rota retorna 400.
