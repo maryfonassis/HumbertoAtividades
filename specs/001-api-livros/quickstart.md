@@ -10,3 +10,5 @@
 8. Consulte, atualize e exclua um ID ausente e confira 404. Exclua um livro existente e confira 204, seguido de 404 em consulta e exclusão.
 9. Envie múltiplos cadastros simultâneos com a mesma chave e confira que só um retorna 201.
 10. Consulte /openapi/v1.json e confira operações e respostas. Reinicie o processo e confira 200 e [].
+11. Envie IDs não inteiros na rota e confirme 400. Envie corpo inválido para ID ausente em PUT e confirme 400 antes da busca.
+12. Cadastre simultaneamente livros com chaves distintas e confirme IDs positivos e distintos.
