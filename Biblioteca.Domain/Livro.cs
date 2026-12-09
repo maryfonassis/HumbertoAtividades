@@ -1,19 +1,18 @@
 namespace Biblioteca.Domain;
 
-public sealed record Livro
+public sealed class Livro
 {
-    public Livro(int id, string titulo, string autor, int anoPublicacao, bool disponivel)
+    public Livro(int id, DadosLivro dados)
     {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(id);
         Id = id;
-        Titulo = titulo;
-        Autor = autor;
-        AnoPublicacao = anoPublicacao;
-        Disponivel = disponivel;
+        Dados = dados ?? throw new ArgumentNullException(nameof(dados));
     }
 
     public int Id { get; }
-    public string Titulo { get; }
-    public string Autor { get; }
-    public int AnoPublicacao { get; }
-    public bool Disponivel { get; }
+    public string Titulo => Dados.Titulo;
+    public string Autor => Dados.Autor;
+    public int AnoPublicacao => Dados.AnoPublicacao;
+    public bool Disponivel => Dados.Disponivel;
+    public DadosLivro Dados { get; }
 }

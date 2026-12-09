@@ -6,7 +6,7 @@ public sealed class LivroRepository : ILivroRepository
 {
     private readonly List<Livro> _livros = [];
     private readonly object _sync = new();
-    private int _proximoId = 1;
+    private int _ultimoId;
 
     public IReadOnlyList<Livro> Listar()
     {
@@ -24,44 +24,41 @@ public sealed class LivroRepository : ILivroRepository
         }
     }
 
-    public RepositoryWriteResult Adicionar(Livro livro)
+    public RepositoryWriteResult Adicionar(DadosLivro dados)
     {
         lock (_sync)
         {
-            if (ExisteChave(livro.Titulo, livro.Autor, ignorarId: null))
+            if (ExisteChave(dados, ignorarId: null))
             {
                 return new RepositoryWriteResult(RepositoryWriteStatus.Conflito);
             }
 
-            var criado = new Livro(
-                _proximoId++,
-                livro.Titulo,
-                livro.Autor,
-                livro.AnoPublicacao,
-                livro.Disponivel);
-
+            int id = checked(_ultimoId + 1);
+            var criado = new Livro(id, dados);
             _livros.Add(criado);
+            _ultimoId = id;
             return new RepositoryWriteResult(RepositoryWriteStatus.Sucesso, criado);
         }
     }
 
-    public RepositoryWriteResult Atualizar(Livro livro)
+    public RepositoryWriteResult Atualizar(int id, DadosLivro dados)
     {
         lock (_sync)
         {
-            var indice = _livros.FindIndex(item => item.Id == livro.Id);
+            var indice = _livros.FindIndex(item => item.Id == id);
             if (indice < 0)
             {
                 return new RepositoryWriteResult(RepositoryWriteStatus.NaoEncontrado);
             }
 
-            if (ExisteChave(livro.Titulo, livro.Autor, livro.Id))
+            if (ExisteChave(dados, id))
             {
                 return new RepositoryWriteResult(RepositoryWriteStatus.Conflito);
             }
 
-            _livros[indice] = livro;
-            return new RepositoryWriteResult(RepositoryWriteStatus.Sucesso, livro);
+            var atualizado = new Livro(id, dados);
+            _livros[indice] = atualizado;
+            return new RepositoryWriteResult(RepositoryWriteStatus.Sucesso, atualizado);
         }
     }
 
@@ -80,11 +77,9 @@ public sealed class LivroRepository : ILivroRepository
         }
     }
 
-    private bool ExisteChave(string titulo, string autor, int? ignorarId)
+    private bool ExisteChave(DadosLivro dados, int? ignorarId)
     {
         return _livros.Any(livro =>
-            (!ignorarId.HasValue || livro.Id != ignorarId.Value) &&
-            string.Equals(livro.Titulo, titulo, StringComparison.OrdinalIgnoreCase) &&
-            string.Equals(livro.Autor, autor, StringComparison.OrdinalIgnoreCase));
+            livro.Id != ignorarId && livro.Dados.TemMesmaChave(dados));
     }
 }

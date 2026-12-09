@@ -6,20 +6,13 @@ public sealed class LivroService(ILivroRepository repository)
 {
     public OperationResult<LivroOutputDto> Criar(LivroInputDto input)
     {
-        var validation = Validar(input);
-        if (validation is not null)
+        if (!DadosLivro.TentarCriar(input.Titulo, input.Autor, input.AnoPublicacao,
+                input.Disponivel, out var dados, out var erros))
         {
-            return validation;
+            return OperationResult<LivroOutputDto>.Invalid(erros);
         }
 
-        var livro = new Livro(
-            0,
-            input.Titulo!.Trim(),
-            input.Autor!.Trim(),
-            input.AnoPublicacao!.Value,
-            input.Disponivel!.Value);
-
-        var result = repository.Adicionar(livro);
+        var result = repository.Adicionar(dados);
         return result.Status switch
         {
             RepositoryWriteStatus.Conflito => OperationResult<LivroOutputDto>.Conflict(
@@ -49,20 +42,13 @@ public sealed class LivroService(ILivroRepository repository)
 
     public OperationResult<LivroOutputDto> Atualizar(int id, LivroInputDto input)
     {
-        var validation = Validar(input);
-        if (validation is not null)
+        if (!DadosLivro.TentarCriar(input.Titulo, input.Autor, input.AnoPublicacao,
+                input.Disponivel, out var dados, out var erros))
         {
-            return validation;
+            return OperationResult<LivroOutputDto>.Invalid(erros);
         }
 
-        var livro = new Livro(
-            id,
-            input.Titulo!.Trim(),
-            input.Autor!.Trim(),
-            input.AnoPublicacao!.Value,
-            input.Disponivel!.Value);
-
-        var result = repository.Atualizar(livro);
+        var result = repository.Atualizar(id, dados);
         return result.Status switch
         {
             RepositoryWriteStatus.NaoEncontrado => OperationResult<LivroOutputDto>.NotFound(),
@@ -79,35 +65,5 @@ public sealed class LivroService(ILivroRepository repository)
         return repository.Remover(id)
             ? OperationResult<bool>.Success(true)
             : OperationResult<bool>.NotFound();
-    }
-
-    private static OperationResult<LivroOutputDto>? Validar(LivroInputDto input)
-    {
-        var erros = new List<string>();
-
-        if (string.IsNullOrWhiteSpace(input.Titulo))
-        {
-            erros.Add("Titulo é obrigatório e não pode conter apenas espaços.");
-        }
-
-        if (string.IsNullOrWhiteSpace(input.Autor))
-        {
-            erros.Add("Autor é obrigatório e não pode conter apenas espaços.");
-        }
-
-        var anoAtual = DateTime.Now.Year;
-        if (input.AnoPublicacao is null || input.AnoPublicacao < 1 || input.AnoPublicacao > anoAtual)
-        {
-            erros.Add($"AnoPublicacao deve estar entre 1 e {anoAtual}.");
-        }
-
-        if (input.Disponivel is null)
-        {
-            erros.Add("Disponivel é obrigatório e deve ser true ou false.");
-        }
-
-        return erros.Count == 0
-            ? null
-            : OperationResult<LivroOutputDto>.Invalid([.. erros]);
     }
 }

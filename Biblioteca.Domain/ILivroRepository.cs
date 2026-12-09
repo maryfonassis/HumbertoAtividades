@@ -6,9 +6,9 @@ public interface ILivroRepository
 
     Livro? ObterPorId(int id);
 
-    RepositoryWriteResult Adicionar(Livro livro);
+    RepositoryWriteResult Adicionar(DadosLivro dados);
 
-    RepositoryWriteResult Atualizar(Livro livro);
+    RepositoryWriteResult Atualizar(int id, DadosLivro dados);
 
     bool Remover(int id);
 }
