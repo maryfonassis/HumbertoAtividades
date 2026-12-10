@@ -1,0 +1,5 @@
+# Decisões técnicas
+
+- **Dados em memória.** O repositório singleton preserva a lista por toda a execução. Um único bloqueio protege as operações e impede que requisições concorrentes cadastrem a mesma chave. A identidade é gerada dentro do bloqueio. [Microsoft Learn — injeção de dependência e tempos de vida](https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection/overview).
+- **Separação.** O contrato do repositório fica em Domain e sua implementação em Infrastructure. Application usa o contrato e a API registra a implementação no ponto de composição. [Microsoft Learn — Repository Pattern](https://learn.microsoft.com/en-us/dotnet/architecture/microservices/microservice-ddd-cqrs-patterns/infrastructure-persistence-layer-design).
+- **OpenAPI.** A API usa `AddOpenApi` e `MapOpenApi` e descreve os códigos nos Controllers. O documento JSON fica em `/openapi/v1.json`. [Microsoft Learn — geração do documento OpenAPI](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/openapi/aspnetcore-openapi?view=aspnetcore-10.0).
