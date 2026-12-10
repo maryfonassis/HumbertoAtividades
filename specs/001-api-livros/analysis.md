@@ -10,4 +10,4 @@
 
 A revisão com GitHub Copilot identificou pontos a tornar explícitos antes do código. O plano e as tarefas foram atualizados para registrar o bloqueio em criação e atualização, a atribuição de ID dentro da operação protegida, a normalização dos campos, a validação antes de 404 e o retorno de snapshots imutáveis. O roteiro passou a incluir IDs malformados, precedência de validação e IDs distintos sob concorrência.
 
-A referência a research.md foi verificada. O README é uma entrega expressa do enunciado e sua responsabilidade está indicada no plano. A estrutura dos quatro projetos e a ausência de persistência externa estão de acordo com a constituição.
+A referência a research.md foi verificada. A estrutura dos quatro projetos e a ausência de persistência externa estão de acordo com a constituição.

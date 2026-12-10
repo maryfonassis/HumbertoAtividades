@@ -48,7 +48,7 @@ Para orientar a IA, a constituição pode estabelecer a separação de camadas, 
 
 **Dificuldades encontradas.** O Copilot gerou o checklist de requisitos, mas encontrou um erro ao editar o arquivo de especificação no Visual Studio. Foi preciso completar o arquivo no caminho indicado pelo Spec Kit. A ferramenta também criou a solução vazia inicialmente, embora os quatro projetos já existissem. As referências foram inseridas e a solução passou a abrir com os quatro projetos no Visual Studio.
 
-**Correções no código gerado.** A validação e a comparação da chave de negócio passaram para o domínio. O repositório passou a receber dados válidos e a criar a entidade somente depois de atribuir um ID positivo no mesmo bloqueio da gravação. A API ficou responsável pelo registro de dependências e passou a expor o documento OpenAPI também quando iniciada pelo comando do README. Os DTOs declararam como obrigatórios os quatro campos de escrita.
+**Correções no código gerado.** A validação e a comparação da chave de negócio passaram para o domínio. O repositório passou a receber dados válidos e a criar a entidade somente depois de atribuir um ID positivo no mesmo bloqueio da gravação. A API ficou responsável pelo registro de dependências e passou a expor o documento OpenAPI também quando iniciada pelo terminal. Os DTOs declararam como obrigatórios os quatro campos de escrita.
 
 **Verificação.** Os quatro projetos compilaram no Visual Studio. Foram verificadas 49 requisições HTTP, cobrindo as cinco operações, respostas de erro, colisões concorrentes, IDs únicos e o documento OpenAPI. Uma consulta depois de reiniciar confirmou 200 com lista vazia.
 

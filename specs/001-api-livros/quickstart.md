@@ -1,6 +1,6 @@
 # Roteiro de verificação
 
-1. Abra `Biblioteca.slnx`, compile os quatro projetos e execute `Biblioteca.API`.
+1. Abra `Biblioteca.slnx` no Visual Studio, compile os quatro projetos e execute `Biblioteca.API`. Pelo terminal, use `dotnet run --project Biblioteca.API --urls http://localhost:5080` na raiz da solução.
 2. Consulte o acervo recém-iniciado e confira 200 e [].
 3. Cadastre um livro e confira 201, ID gerado e Location que resolve em GET 200. Confira a listagem.
 4. Cadastre o mesmo título e autor em caixa diferente e confira 409. Cadastre o mesmo título de outro autor e confira 201.

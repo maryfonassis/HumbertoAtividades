@@ -17,7 +17,7 @@
 
 - [x] T008 Implementar as cinco rotas e os códigos, inclusive 400 para ID malformado e validação anterior ao 404 no PUT, do [contrato HTTP](contracts/http.md) em `Biblioteca.API/Controllers/LivrosController.cs`.
 - [x] T009 Configurar Controllers, OpenAPI e injeção de dependência com repositório singleton em `Biblioteca.API/Program.cs`.
-- [x] T010 Compilar e executar `Biblioteca.API`, verificar os critérios em [quickstart.md](quickstart.md) e registrar a execução no `README.md`.
+- [x] T010 Compilar e executar `Biblioteca.API`, verificar os critérios em [quickstart.md](quickstart.md) e registrar os resultados da execução.
 
 T001 precede T002 e T003. T002 e T003 precedem T004–T007, que fornecem as operações de T008. T009 configura as dependências e T010 valida o conjunto.
 
